@@ -1,0 +1,41 @@
+# ───────────────────────────────────────────────
+# Tmux Plugin Manager (TPM) Installation
+# Run once in terminal to install TPM:
+#   git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+#
+# After launching tmux, press:  Prefix + I  (Shift + i)
+# to install plugins.
+# ───────────────────────────────────────────────
+
+# Initialize tmux plugin system
+set -g @plugin 'tmux-plugins/tmux-yank'
+
+# Mouse mode
+setw -g mouse on
+set -sg escape-time 0
+
+# UI config
+set-option -g status-style bg=default,fg=white
+set-option -g status-right '%H:%M'
+
+set-option -g window-status-current-format '#[bold,fg=red,bg=default]#{window_index}#(echo ":")#{window_name}#{window_flags}'
+
+# Start numbering windows from index 1
+set -g base-index 1
+
+# Start numbering panes from index 1
+setw -g pane-base-index 1
+
+# Enable Vim-style copy mode
+setw -g mode-keys vi
+
+# Bind keys to enter and exit copy mode (with Vim keybindings)
+bind-key -T copy-mode-vi v send-keys -X begin-selection
+bind-key -T copy-mode-vi y send-keys -X copy-selection
+bind-key -T copy-mode-vi Escape send-keys -X cancel
+
+# Enable tmux-yank plugin and clipboard integration
+set-option -g @yank-selection 'clipboard'
+
+# Initialize tmux plugin system
+run '~/.tmux/plugins/tpm/tpm'
